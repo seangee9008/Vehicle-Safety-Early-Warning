@@ -32,12 +32,12 @@ def _run(cmd: list[str], cwd: Path = ROOT) -> int:
 
 
 def _not_merged(name: str) -> int:
-    print(f"{name}: not merged yet: see STATUS.md")
+    print(f"{name}: not merged yet")
     return 0
 
 
 def _not_built(name: str) -> int:
-    print(f"{name}: not built yet: see STATUS.md")
+    print(f"{name}: not built yet")
     return 0
 
 
@@ -193,12 +193,11 @@ def cmd_snapshot(args: argparse.Namespace) -> int:
 
 
 def cmd_status(_: argparse.Namespace) -> int:
-    lines = (ROOT / "STATUS.md").read_text(encoding="utf-8").splitlines()
+    # STATUS.md is optional and kept out of the repo (.gitignore); print its task table if present.
+    status_file = ROOT / "STATUS.md"
+    lines = status_file.read_text(encoding="utf-8").splitlines() if status_file.exists() else []
     start = next((i for i, line in enumerate(lines) if line.startswith("| Task")), None)
-    if start is None:
-        print("No task table found in STATUS.md", file=sys.stderr)
-        return 1
-    for line in lines[start:]:
+    for line in lines[start:] if start is not None else []:
         if not line.startswith("|"):
             break
         print(line)

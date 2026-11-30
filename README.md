@@ -7,7 +7,6 @@
 > **Start here:** `python run.py check`
 >
 > - [AGENTS.md](AGENTS.md): rules, ownership, data contracts and commands (the source of truth for people and AI assistants).
-> - [STATUS.md](STATUS.md): who is doing what, and the headline numbers.
 
 Spotting vehicle safety problems before they happen, at two scales. **Track A (fleet level)** ranks
 every make + model + model year + part each month by how likely it is to be recalled within 6 months,

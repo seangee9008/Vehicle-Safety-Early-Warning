@@ -1,7 +1,7 @@
 # AGENTS.md: source of truth
 
 Every teammate and every AI assistant works from this file. If something here is wrong, fix it in a
-PR. Current tasks and who is doing them are in [STATUS.md](STATUS.md).
+PR.
 
 ## Project: Vehicle Safety Early Warning
 
@@ -89,7 +89,7 @@ Run from the repo root with the `.venv` Python. Each command prints what it runs
 | `python run.py briefs` | Agent briefs for `main.watchlist` (latest month, top 10), or the sample CSV if not built; cache on, never forced, at most 60 Gemini requests per run |
 | `python run.py contracts` | Check the real tables against `contracts/contracts.yml` |
 | `python run.py publish` | Final small tables -> BigQuery sandbox (`scripts/publish_bigquery.py`): dry run; `--publish` uploads, creates the views, verifies row counts. Read them with `src/bq_reader.py` (CONTRACTS.md) |
-| `python run.py status` | Print the task table from STATUS.md, then real vs placeholder per table |
+| `python run.py status` | Real vs placeholder per table (and the task table from a local STATUS.md, if you keep one; it is not in the repo) |
 | `python run.py pipeline` | Rebuild everything in order, stopping at the first failure: stg cleaning, Justine's labels / features / model / watchlist / results, contracts, label audit, briefs (cache on, request cap), Waymo evaluate + demo examples, BigQuery plan (dry run). `--dry-run` lists the steps. Rewrites Justine's committed `reports/recall_*_stg.csv` (`git checkout -- reports` restores them) |
 | `python run.py all` | `check`, then `pipeline` |
 | `python run.py demo` | Streamlit demo (`app/streamlit_app.py`): reads BigQuery, falls back to local files (`VSE_DATA=local` forces local). See `app/README.md` |
@@ -99,8 +99,7 @@ regenerate on purpose; it uses the free daily quota).
 
 ## How AI agents work here
 
-1. Read AGENTS.md and STATUS.md first.
+1. Read AGENTS.md first.
 2. Do only the task you were asked. Stay inside the asking person's folders.
 3. Run `python run.py test` (and `lint` on the files you changed) before committing.
-4. Update STATUS.md in the same branch when the task is done.
-5. End with a short summary: what changed, the PR link, and what's next.
+4. End with a short summary: what changed, the PR link, and what's next.
