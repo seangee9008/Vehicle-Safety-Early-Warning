@@ -37,3 +37,6 @@ gcp-key*.json
 
 # The demo's saved copy of its small result tables (no raw data, no coordinates) is committed
 !app/snapshot/*.parquet
+
+# Team status notes are kept locally, not on GitHub
+STATUS.md

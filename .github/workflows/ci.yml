@@ -26,7 +26,6 @@ jobs:
       # same ruff as the team's .venv, so the rules can't drift
       - run: pip install ruff==0.17.3
       # Angelina's cleaning scripts and notebook are excluded until their lint fixes land
-      # (STATUS.md, "Requested from teammates").
       - run: >-
           ruff check . --output-format github
           --extend-exclude "notebooks,scripts/nhtsa_data_cleaning.py,scripts/nhtsa_data_table_cleaning.py"
